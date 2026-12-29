@@ -14,6 +14,9 @@ A computational linguistic and framing analysis of how Vietnamese public communi
 |---|---|
 | `dataset.csv` | Raw collected corpus. It is never edited by the code. |
 | `data_cleaning.ipynb` | Cleaning notebook that turns the raw file into the corpus layer |
+| `data_analysis.ipynb` | Analysis notebook: corpus description, annotator agreement and label analysis |
+| `annotation/violence_type/` | Codebook and annotation sheets for types of school violence |
+| `outputs/analysis/` | Tables and figures from the analysis notebook |
 | `outputs/dataset_clean.csv` | Cleaned corpus, ready for analysis |
 | `outputs/excluded_rows.csv` | Rows dropped during cleaning, with the reason for each |
 | `outputs/cleaning_log.csv` | Every automatic change to a value (row, field, old value, new value, rule) |
@@ -55,16 +58,31 @@ The notebook does the following:
 
 All decisions a person makes, such as manual date fixes, collector names and thresholds, live in **section 1 (Configuration and manual fixes)** of the notebook. Edit them there and re-run the notebook from the top.
 
-### Running it
+### Running the notebooks
+
+Run `data_cleaning.ipynb` first, then `data_analysis.ipynb`.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install pandas underthesea jupyter
-jupyter notebook data_cleaning.ipynb
+pip install pandas underthesea jupyter matplotlib scipy scikit-learn statsmodels nltk openpyxl
+jupyter notebook
 ```
 
+## Annotation
+
+The violence type codebook (`annotation/violence_type/violence_type_codebook.docx`) is a draft for team review. It uses five labels: physical, psychological, sexual, cyber and unspecified. The framework review (`violence_type_framework_review.docx`) explains why: UNESCO's three forms, plus cyber as a project decision. The notebook also reports results in UNESCO's three forms.
+
+1. Two annotators code the pilot sheet independently, compare, and revise the codebook.
+2. Each codes a fresh copy of the main sheet. Put the two finished files in `annotation/violence_type/completed/`.
+3. Run `data_analysis.ipynb`. It checks the sheets, measures agreement and creates `adjudication.xlsx` with the documents to discuss.
+4. Fill in the final labels there and run the notebook again to get the results.
+
+Responsibility framing and victim representation use the same steps in `annotation/responsibility_framing/` and `annotation/victim_representation/`.
+
 ## Analysis plan
+
+Phase 1 has been run, except incident coverage and genre, which need manual coding. Phase 2 is ready and waits for completed labels.
 
 1. **Phase 1, corpus description** (after cleaning): composition by source type and collector, publication timeline, text length, incident coverage, lexical overview and keyness.
 2. **Annotation:** coding of genre, incident linkage, violence type, perpetrator–victim relation, victim age, and secondary victimization indicators per the codebook.
