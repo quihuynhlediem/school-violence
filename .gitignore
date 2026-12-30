@@ -7,3 +7,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Word and Excel files stay in Google Drive
+*.docx
+*.xlsx

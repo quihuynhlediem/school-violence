@@ -1,0 +1,17 @@
+﻿source_type,type,occurrences,per_1000_words,ci_low,ci_high,documents_with_term_%
+News,Physical,398,9.51,7.58,11.61,76.84
+News,Psychological,83,1.98,1.31,2.77,34.74
+News,Sexual,18,0.43,0.17,0.76,10.53
+News,Cyber,8,0.19,0.05,0.35,6.32
+School,Physical,124,4.41,3.76,5.23,82.14
+School,Psychological,112,3.99,2.91,5.01,71.43
+School,Sexual,30,1.07,0.56,1.58,35.71
+School,Cyber,19,0.68,0.3,1.19,35.71
+Government,Physical,41,0.93,0.32,1.72,14.47
+Government,Psychological,38,0.87,0.45,1.33,21.05
+Government,Sexual,6,0.14,0.0,0.37,2.63
+Government,Cyber,16,0.36,0.15,0.66,15.79
+NGO,Physical,12,0.46,0.19,0.85,25.71
+NGO,Psychological,40,1.54,0.32,2.94,25.71
+NGO,Sexual,41,1.57,0.64,2.9,31.43
+NGO,Cyber,71,2.73,0.73,4.64,28.57
